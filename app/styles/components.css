@@ -1,0 +1,257 @@
+/* ============================================================
+   SEARCH PALETTE
+   ============================================================ */
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(12px, 4vw, 60px) 14px 14px;
+  background: color-mix(in srgb, #05060a 68%, transparent);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.25s var(--ease);
+}
+
+.search-panel {
+  width: min(660px, 100%);
+  max-height: min(76vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+  animation: searchIn 0.35s var(--ease);
+}
+
+@keyframes searchIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.search-input-row svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  flex: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-esc {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 7px;
+  flex: none;
+}
+
+.search-results {
+  overflow-y: auto;
+  padding: 8px 8px 12px;
+  flex: 1;
+}
+
+.search-group-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 10px 6px;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.search-item.is-active {
+  background: var(--surface-2);
+}
+
+.search-item.is-active .si-enter {
+  opacity: 1;
+}
+
+.si-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.si-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.si-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.si-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.si-enter {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+  opacity: 0;
+  flex: none;
+}
+
+.search-empty {
+  padding: 34px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--surface-2);
+  flex: none;
+}
+
+.search-footer b {
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* ============================================================
+   CURSOR / MISC
+   ============================================================ */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate3d(-50%, -50%, 0);
+  mix-blend-mode: difference;
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s var(--ease);
+  opacity: 0;
+}
+
+.cursor-dot.is-on {
+  opacity: 1;
+}
+
+.cursor-dot.is-big {
+  width: 22px;
+  height: 22px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  transition: top 0.3s var(--ease);
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+@media (pointer: coarse) {
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* smooth-scroll friendly anchor offset */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* locomotive-scroll v5 keeps native scrolling; nothing required,
+   but we soften the browser default for reduced motion users */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot {
+    display: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
