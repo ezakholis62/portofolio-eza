@@ -1,7 +1,7 @@
 /* ============================================================
    SEMUA ISI WEBSITE ADA DI FILE INI.
    Ganti nama, email, GitHub, foto, dan data proyek di sini saja.
-   Foto profil: taruh file di  public/profile.jpg  (rasio 4:5).
+   Foto profil: public/profile.png (portrait).
    ============================================================ */
 
 export type Bi = { id: string; en: string };
@@ -11,7 +11,7 @@ export const profile = {
   shortName: 'Reza',
   initials: 'RN',
   handle: '@ezakholis62',
-  photo: '/profile.jpg',
+  photo: '/profile.png',
   email: 'ezakholis62@gmail.com',
   github: 'https://github.com/ezakholis62',
   scratch: 'https://scratch.mit.edu/users/bubupinguin/',
