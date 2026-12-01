@@ -158,20 +158,20 @@ export const skills = {
     en: 'The numbers below are still low and honest — I have only just started. Treat them as a learning roadmap, not a claim of mastery.',
   } as Bi,
   hard: [
-    { name: 'Scratch (blok)', value: 55, note: { id: 'Sprite, blok gerak, suara, variabel', en: 'Sprites, motion blocks, sound, variables' } as Bi },
+    { name: 'Scratch (blok)', value: 50, note: { id: 'Sprite, blok gerak, suara, variabel', en: 'Sprites, motion blocks, sound, variables' } as Bi },
     { name: 'HTML & CSS', value: 45, note: { id: 'Struktur halaman, warna, flex sederhana', en: 'Page structure, colour, simple flex' } as Bi },
     { name: 'JavaScript', value: 25, note: { id: 'Variabel, kondisi, tombol interaktif', en: 'Variables, conditions, interactive buttons' } as Bi },
     { name: 'UI Design (Figma)', value: 30, note: { id: 'Menyusun layout dan memilih warna', en: 'Laying out screens and choosing colours' } as Bi },
     { name: 'Git & GitHub', value: 25, note: { id: 'Commit dan upload tugas', en: 'Commits and uploading assignments' } as Bi },
-    { name: 'React & Next.js', value: 15, note: { id: 'Baru mengenal komponen', en: 'Just met components' } as Bi },
-    { name: 'PHP & MySQL', value: 10, note: { id: 'Baru teori dasar', en: 'Theory only so far' } as Bi },
+    { name: 'React & Next.js', value: 10, note: { id: 'Baru mengenal komponen', en: 'Just met components' } as Bi },
+    
   ],
   soft: [
-    { name: { id: 'Rasa Ingin Tahu', en: 'Curiosity' } as Bi, value: 85 },
-    { name: { id: 'Tanggung Jawab', en: 'Responsibility' } as Bi, value: 78 },
-    { name: { id: 'Kerja Tim', en: 'Teamwork' } as Bi, value: 72 },
-    { name: { id: 'Komunikasi', en: 'Communication' } as Bi, value: 68 },
-    { name: { id: 'Manajemen Waktu', en: 'Time Management' } as Bi, value: 60 },
+    { name: { id: 'Rasa Ingin Tahu', en: 'Curiosity' } as Bi, value: 80 },
+    { name: { id: 'Tanggung Jawab', en: 'Responsibility' } as Bi, value: 85 },
+    { name: { id: 'Kerja Tim', en: 'Teamwork' } as Bi, value: 75 },
+    { name: { id: 'Komunikasi', en: 'Communication' } as Bi, value: 70 },
+    { name: { id: 'Manajemen Waktu', en: 'Time Management' } as Bi, value: 65 },
     { name: { id: 'Problem Solving', en: 'Problem Solving' } as Bi, value: 55 },
   ],
   tools: ['Scratch', 'VS Code', 'GitHub', 'Figma', 'Canva', 'Chrome DevTools'],
@@ -224,33 +224,7 @@ export const projects: Project[] = [
     embed: 'https://scratch.mit.edu/projects/1386867409/embed',
     mockTitle: 'scratch.mit.edu/projects/1386867409',
   },
-  {
-    id: 'portfolio',
-    name: 'Portfolio v1',
-    year: '2026',
-    kind: 'editorial',
-    accent: '#9ff0c2',
-    tag: { id: 'Website Pribadi', en: 'Personal Site' },
-    tagline: {
-      id: 'Website yang sedang Anda lihat — dibuat dengan Next.js, GSAP, Locomotive Scroll, dan Three.js.',
-      en: "The site you're reading — built with Next.js, GSAP, Locomotive Scroll and Three.js.",
-    },
-    goal: {
-      id: 'Saya butuh satu halaman yang bisa menampung semua tugas dan karya, supaya guru maupun teman cukup membuka satu tautan.',
-      en: 'I needed one page that holds all my assignments and work, so teachers and friends only need to open a single link.',
-    },
-    role: { id: 'Dibuat mengikuti tutorial, lalu saya ubah sendiri', en: 'Built by following a tutorial, then customised myself' },
-    tech: ['Next.js', 'GSAP', 'Three.js', 'Locomotive Scroll'],
-    features: [
-      { id: 'Tema gelap & terang, dua bahasa (ID/EN)', en: 'Dark & light theme, two languages (ID/EN)' },
-      { id: 'Smooth scroll dan animasi saat menggulir', en: 'Smooth scroll and scroll animations' },
-      { id: 'Pencarian cepat dengan keyboard', en: 'Fast keyboard search' },
-      { id: 'Pratinjau proyek & formulir pesan', en: 'Project previews & message form' },
-    ],
-    demo: '',
-    code: 'https://github.com/ezakholis62',
-    mockTitle: 'rezakholis.vercel.app',
-  },
+  
 ];
 
 export const projectsSection = {
