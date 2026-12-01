@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { contact, profile, ui } from '@/lib/content';
+import { asset, contact, profile, ui } from '@/lib/content';
 import { useSite } from '@/lib/site';
 import { EmText } from './EmText';
 import {
@@ -51,7 +51,7 @@ export default function Contact() {
     setStatus('sending');
     setNotice('');
     try {
-      const response = await fetch('/api/messages', {
+      const response = await fetch(asset('/api/messages'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -62,8 +62,15 @@ export default function Contact() {
       setForm({ name: '', email: '', message: '' });
       timerRef.current = window.setTimeout(() => setStatus('idle'), 6000);
     } catch {
-      setStatus('err');
-      setNotice(t(contact.error));
+      // Situs statis (GitHub Pages) tidak punya API, jadi pesan dikirim lewat email.
+      const subject = encodeURIComponent(`Pesan dari ${form.name}`);
+      const body = encodeURIComponent(
+        `${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`,
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus('ok');
+      setNotice(t(contact.emailFallback));
+      timerRef.current = window.setTimeout(() => setStatus('idle'), 10000);
     }
   };
 
@@ -189,7 +196,7 @@ export default function Contact() {
               <div className="form-foot">
                 <span className="form-hint">
                   {form.message.length}/1200 ·{' '}
-                  {lang === 'id' ? 'data disimpan di server lokal' : 'stored on the local server'}
+                  {lang === 'id' ? 'dikirim lewat email' : 'sent via email'}
                 </span>
                 <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
                   {status === 'sending' ? t(contact.sending) : t(contact.send)}

@@ -34,7 +34,8 @@ Semua teks ada di **`lib/content.ts`** (dua bahasa: `id` dan `en`).
    `https://scratch.mit.edu/projects/1386867409/embed` (field `embed`) dan tombol demo ke halaman Scratch.
    Proyek **harus dibagikan (Share)** di Scratch, kalau belum dibagikan iframe hanya menampilkan layar kosong.
 4. **Sertifikat:** file gambar ada di `public/sertifikat-1.png`; tambahkan item baru di
-   `certificates.items[]` dengan `image: '/nama-file.png'` bila punya bukti belajar lain.
+   `certificates.items[]` dengan `image: asset('/nama-file.png')` bila punya bukti belajar lain.
+   Selalu bungkus path aset `public/` dengan `asset()` supaya tetap benar di GitHub Pages.
 5. Proyek baru: tambah objek di `projects[]`. Field `kind` menentukan bentuk pratinjau:
    `scratch`, `dashboard`, `landing`, `app`, atau `editorial`. `embed` dipakai untuk iframe,
    `demo` untuk tombol buka demo, `code` untuk tautan repo.
@@ -43,9 +44,34 @@ Teks dengan tanda `|` dirender setengah italic, contoh: `'Karya yang sudah |sele
 
 ## Formulir kesan & pesan
 
-`POST /api/messages` menyimpan pesan ke `data/messages.json` (maksimal 300 pesan terakhir).
-Butuh filesystem yang bisa ditulis. Kalau di-deploy ke platform serverless (Vercel), ganti isi
-`app/api/messages/route.ts` dengan layanan seperti Formspree, Supabase, atau Google Sheets.
+Situs ini di-deploy sebagai **HTML statis** (GitHub Pages), jadi tidak ada server yang menyimpan pesan.
+Formulir otomatis membuka aplikasi email dengan isi pesan sudah terisi (`mailto:` ke `profile.email`).
+Ingin pesan benar-benar tersimpan? Tambahkan layanan seperti Formspree, Supabase, atau Google Apps Script,
+lalu sesuaikan `submit()` di `components/Contact.tsx`.
+
+> Catatan: route server `POST /api/messages` dihapus karena `output: 'export'` tidak mendukung route handler
+dinamis. Kodenya masih ada di riwayat git bila nanti butuh hosting server (Vercel).
+
+## Deploy ke GitHub Pages
+
+Situs lama menampilkan `README.md` karena GitHub Pages memakai sumber "Deploy from a branch" +
+Jekyll, sedangkan repo ini aplikasi Next.js (tidak punya `index.html` di root). Sekarang:
+
+1. `next.config.mjs` memakai `output: 'export'` (hasil build ada di folder `out/`) dan `basePath`
+   dari env `NEXT_PUBLIC_BASE_PATH`.
+2. Workflow `.github/workflows/deploy.yml` membangun situs lalu meng-upload `out/` sebagai artefak Pages.
+3. Di repo GitHub: **Settings → Pages → Build and deployment → Source = GitHub Actions** (bukan "Deploy from a branch").
+4. Push ke `main` → Actions jalan sendiri → situs di `https://ezakholis62.github.io/portofolio-eza/`.
+
+Uji build lokal persis seperti di server:
+
+```bash
+# Git Bash / macOS / Linux
+NEXT_PUBLIC_BASE_PATH=/portofolio-eza npm run build && npx serve out
+
+# PowerShell (Windows)
+$env:NEXT_PUBLIC_BASE_PATH="/portofolio-eza"; npm run build
+```
 
 ## Struktur
 
@@ -55,7 +81,6 @@ app/
   page.tsx            urutan section
   globals.css         token warna + reset + utilitas
   styles/             css per area (sections, projects, contact, components)
-  api/messages/       simpan pesan
 components/           Nav, Hero, ThreeHero, About, Skills, Projects, Certificates, Contact, Footer, Search, dll.
 lib/content.ts        SEMUA ISI WEBSITE
 lib/site.tsx          konteks bahasa + tema

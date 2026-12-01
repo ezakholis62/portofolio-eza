@@ -6,12 +6,19 @@
 
 export type Bi = { id: string; en: string };
 
+// GitHub Pages project site dilayani dari /<repo>, jadi aset di public/
+// harus ikut basePath. Kosong saat development lokal.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+/** Ubah "/profile.png" jadi "/<basePath>/profile.png" */
+export const asset = (path: string) => `${BASE}${path}`;
+
 export const profile = {
   name: 'Reza Nur Kholis',
   shortName: 'Reza',
   initials: 'RN',
   handle: '@ezakholis62',
-  photo: '/profile.png',
+  photo: asset('/profile.png'),
   email: 'ezakholis62@gmail.com',
   github: 'https://github.com/ezakholis62',
   scratch: 'https://scratch.mit.edu/users/bubupinguin/',
@@ -290,7 +297,7 @@ export const certificates = {
         en: 'Completed the first HTML page challenge (title, head and body) until the code ran.',
       } as Bi,
       link: '',
-      image: '/sertifikat-1.png',
+      image: asset('/sertifikat-1.png'),
     },
   ] as Certificate[],
 };
@@ -318,6 +325,10 @@ export const contact = {
   sending: { id: 'Mengirim…', en: 'Sending…' } as Bi,
   success: { id: 'Terima kasih! Pesanmu sudah tersimpan.', en: 'Thank you! Your message has been saved.' } as Bi,
   error: { id: 'Gagal mengirim. Coba lagi ya.', en: 'Failed to send. Please try again.' } as Bi,
+  emailFallback: {
+    id: 'Pesanmu dibuka di aplikasi email — tinggal klik kirim.',
+    en: 'Your message opened in your email app — just press send.',
+  } as Bi,
   required: { id: 'Nama dan pesan wajib diisi.', en: 'Name and message are required.' } as Bi,
   response: { id: 'Biasanya dibalas < 2 hari', en: 'Usually replies < 2 days' } as Bi,
   availability: { id: 'Terbuka untuk kolaborasi', en: 'Open to collaboration' } as Bi,
