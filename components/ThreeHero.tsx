@@ -131,10 +131,10 @@ export default function ThreeHero() {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     let frame = 0;
-    const clock = new THREE.Clock();
+    const start = performance.now();
 
     const render = () => {
-      const time = clock.getElapsedTime();
+      const time = (performance.now() - start) / 1000;
       dots.rotation.y = time * 0.055;
       dots.rotation.x = Math.sin(time * 0.16) * 0.1;
       wire.rotation.y = -time * 0.14;

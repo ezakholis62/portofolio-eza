@@ -152,7 +152,7 @@ export default function Hero() {
 
           <div className="hero-stats">
             {hero.stats.map((stat) => (
-              <div className="hero-stat" key={stat.value}>
+              <div className="hero-stat" key={stat.label.id}>
                 <b>{stat.value}</b>
                 <span>{t(stat.label)}</span>
               </div>
