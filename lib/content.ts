@@ -312,8 +312,8 @@ export const contact = {
   emailLabel: { id: 'Email', en: 'Email' } as Bi,
   formTitle: { id: 'Formulir Kesan & Pesan', en: 'Impressions & Messages' } as Bi,
   formDesc: {
-    id: 'Tinggalkan kesan, saran, atau pesan. Nama dan pesan Anda akan tersimpan di daftar pesan situs ini.',
-    en: 'Leave an impression, suggestion or message. Your name and message are stored in this site’s message list.',
+    id: 'Tinggalkan kesan, saran, atau pesan. Pesan akan dikirim lewat aplikasi email kamu.',
+    en: 'Leave an impression, suggestion or message. It will be sent through your email app.',
   } as Bi,
   name: { id: 'Nama', en: 'Name' } as Bi,
   namePh: { id: 'Nama kamu', en: 'Your name' } as Bi,
