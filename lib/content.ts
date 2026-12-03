@@ -22,7 +22,7 @@ export const profile = {
   email: 'ezakholis62@gmail.com',
   github: 'https://github.com/ezakholis62',
   scratch: 'https://scratch.mit.edu/users/bubupinguin/',
-  classYear: '2025 — 2028',
+  classYear: '2026 — 2029',
   school: 'SMKN 2 Banjarmasin',
   className: { id: 'Kelas X PPLG B', en: 'Grade 10 · PPLG B' } as Bi,
   major: { id: 'Pengembangan Perangkat Lunak & Gim', en: 'Software & Game Development' } as Bi,
@@ -123,19 +123,19 @@ export const about = {
   educationTitle: { id: 'Riwayat Pendidikan', en: 'Education' } as Bi,
   education: [
     {
-      year: '2025 — sekarang',
+      year: '2026 — 2029',
       title: 'SMKN 2 Banjarmasin',
       sub: { id: 'Kelas X PPLG B · Pengembangan Perangkat Lunak & Gim', en: 'Grade X PPLG B · Software & Game Development' } as Bi,
       note: { id: 'Materi: dasar pemrograman, HTML/CSS, algoritma, dan proyek P5.', en: 'Courses: programming basics, HTML/CSS, algorithms, P5 projects.' } as Bi,
     },
     {
-      year: '2022 — 2025',
+      year: '2023 — 2026',
       title: 'Pondok Pesantren Shiratuttholibin',
       sub: { id: 'Pendidikan menengah pertama sambil tinggal di asrama', en: 'Lower secondary school while living in the dormitory' } as Bi,
       note: { id: 'Belajar agama dan kedisiplinan, mulai mengenal komputer di waktu luang.', en: 'Studied religion and discipline, started exploring computers in free time.' } as Bi,
     },
     {
-      year: '2016 — 2022',
+      year: '2017 — 2023',
       title: 'SDN Kuin Utara 4',
       sub: { id: 'Pendidikan dasar', en: 'Primary education' } as Bi,
       note: { id: 'Pertama kali belajar mengetik dan memakai komputer sekolah.', en: 'First learned to type and use the school computer.' } as Bi,
