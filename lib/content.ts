@@ -52,7 +52,7 @@ export const hero = {
   ctaSecondary: { id: 'Lihat Proyek', en: 'View Projects' } as Bi,
   stats: [
     { value: '1', label: { id: 'Karya pertama', en: 'First work' } as Bi },
-    { value: '1', label: { id: 'Bukti belajar', en: 'Learning proof' } as Bi },
+    { value: '2', label: { id: 'Bukti belajar', en: 'Learning proof' } as Bi },
     { value: '6', label: { id: 'Teknologi dicoba', en: 'Tools explored' } as Bi },
   ],
   marquee: ['Scratch', 'HTML', 'CSS', 'JavaScript', 'Figma', 'Git', 'React', 'Next.js', 'GSAP'],
