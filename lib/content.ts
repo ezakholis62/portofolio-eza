@@ -251,16 +251,37 @@ export type Certificate = {
   note: Bi;
   link: string;
   image?: string;
+  /** File PDF asli (opsional). Kalau ada, pengunjung bisa melihat & mengunduhnya. */
+  file?: string;
+  /** Nama file saat diunduh pengunjung. */
+  downloadName?: string;
+  /** Ukuran file, ditampilkan kecil di tombol unduh. */
+  fileSize?: string;
 };
 
 export const certificates = {
   label: { id: 'Sertifikat', en: 'Certificates' } as Bi,
   title: { id: 'Sertifikat & |bukti belajar', en: 'Certificates & |learning proof' } as Bi,
   desc: {
-    id: 'Bukan piagam lomba, tapi tangkapan layar dari materi yang benar-benar saya kerjakan. Kolom ini akan bertambah saat ada sertifikat resmi.',
-    en: 'Not competition medals, but screenshots of lessons I actually worked through. This column will grow once official certificates arrive.',
+    id: 'Sertifikat penyelesaian yang bisa diunduh sebagai PDF, ditambah tangkapan layar dari latihan yang saya kerjakan sendiri sebagai bukti belajar.',
+    en: 'A certificate of completion you can download as a PDF, plus screenshots of the practice I worked through myself as proof of learning.',
   } as Bi,
   items: [
+    {
+      title: { id: 'Sertifikat Penyelesaian HTML Fundamentals', en: 'HTML Fundamentals Certificate of Completion' } as Bi,
+      issuer: 'Kursus daring bersertifikat',
+      year: '2026',
+      tag: { id: 'Sertifikat resmi', en: 'Official certificate' } as Bi,
+      note: {
+        id: 'Dinyatakan selesai pada bagian HTML Fundamentals, ditandatangani Kevin Spektor (CTO) tanggal 7 Desember 2026. ID sertifikasi: Dqfiol-html-mQsrS3.',
+        en: 'Completed the HTML Fundamentals section, signed by Kevin Spektor (CTO) on 7 December 2026. Certificate ID: Dqfiol-html-mQsrS3.',
+      } as Bi,
+      link: '',
+      image: asset('/sertifikat-2.png'),
+      file: asset('/sertifikat/sertifikat-html-fundamentals.pdf'),
+      downloadName: 'Sertifikat-HTML-Fundamentals-Reza-Nur-Kholis.pdf',
+      fileSize: 'PDF · 734 KB',
+    },
     {
       title: { id: 'Dasar-Dasar HTML', en: 'HTML Fundamentals' } as Bi,
       issuer: 'Materi & tantangan interaktif',

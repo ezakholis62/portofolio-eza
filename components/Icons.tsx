@@ -13,6 +13,7 @@ import {
   IconCode as TablerCode,
   IconCopy as TablerCopy,
   IconDeviceGamepad2 as TablerGamepad,
+  IconDownload as TablerDownload,
   IconPhoto as TablerPhoto,
   IconZoomIn as TablerZoomIn,
   IconLayoutDashboard as TablerLayout,
@@ -48,6 +49,7 @@ export const IconMail = withDefaults(TablerMail);
 export const IconGithub = withDefaults(TablerGithub);
 export const IconInstagram = withDefaults(TablerInstagram);
 export const IconScratch = withDefaults(TablerGamepad);
+export const IconDownload = withDefaults(TablerDownload);
 export const IconImage = withDefaults(TablerPhoto);
 export const IconZoomIn = withDefaults(TablerZoomIn);
 export const IconCopy = withDefaults(TablerCopy);
